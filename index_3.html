@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pain Juste">
+<meta name="theme-color" content="#1A1813">
+<title>Pain Juste — Les Mauvais Garçons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bone:#EDE8DD;--bone-2:#F5F1E8;--ink:#1A1813;--ink-soft:#54514A;
+    --muted:#908B7D;--line:#D8D2C4;--olive:#6B6A3C;--olive-deep:#4F4E2B;
+    --clay:#9A4B36;--good:#5C6B45;--radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bone);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{padding:24px 18px 90px;max-width:580px;margin:0 auto;min-height:100vh}
+  h1,h2{font-family:'Darker Grotesque',sans-serif;line-height:.95;letter-spacing:-.01em}
+  .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  header{margin-bottom:22px}
+  header h1{font-size:46px;font-weight:800;margin-top:4px}
+  header h1 .em{color:var(--olive)}
+  header p{color:var(--ink-soft);font-size:13.5px;margin-top:6px;max-width:46ch;line-height:1.45}
+  .card{background:var(--bone-2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+
+  /* HERO */
+  .hero{background:var(--ink);color:var(--bone);border:none}
+  .hero .eyebrow{color:rgba(237,232,221,.55)}
+  .cov-field label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(237,232,221,.55);font-weight:600;margin-bottom:7px}
+  .cov-field input{width:100%;background:rgba(237,232,221,.07);border:1px solid rgba(237,232,221,.18);color:var(--bone);border-radius:10px;padding:13px 14px;font:700 22px 'Inter',sans-serif}
+  .cov-field input:focus{outline:none;border-color:var(--olive)}
+  .cov-row{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:12px}
+  .daypills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .pill{font-size:12px;font-weight:600;padding:7px 12px;border-radius:20px;border:1px solid rgba(237,232,221,.2);background:transparent;color:rgba(237,232,221,.6);cursor:pointer}
+  .pill.on{background:var(--olive);border-color:var(--olive);color:var(--bone)}
+
+  .reco{display:flex;align-items:baseline;gap:12px;margin:18px 0 0;padding-top:18px;border-top:1px solid rgba(237,232,221,.15)}
+  .reco .num{font-family:'Darker Grotesque';font-weight:900;font-size:104px;line-height:.8;color:var(--bone)}
+  .reco .unit{font-family:'Darker Grotesque';font-weight:600;font-size:30px;color:var(--olive)}
+  .breakdown{display:flex;gap:22px;margin-top:14px}
+  .bd .v{font-family:'Darker Grotesque';font-weight:800;font-size:30px;line-height:1;color:var(--bone)}
+  .bd .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(237,232,221,.5);font-weight:600;margin-top:3px}
+  .formula{font-size:12px;color:rgba(237,232,221,.55);line-height:1.5;margin-top:14px}
+  .formula b{color:var(--bone);font-weight:600}
+
+  /* CALIBRATION */
+  .cal-head h2{font-size:24px;font-weight:700}
+  .cal-big{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px}
+  .cal-big .v{font-family:'Darker Grotesque';font-weight:900;font-size:52px;line-height:.85;color:var(--olive)}
+  .cal-big .lbl{font-size:12.5px;color:var(--ink-soft);line-height:1.3}
+  .slider{width:100%;accent-color:var(--olive);margin-top:8px}
+  .cal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+  .cal-sub{font-size:12px;color:var(--muted);line-height:1.4}
+  .cal-sub b{color:var(--ink-soft)}
+  .marge-row{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .marge-row label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+  .marge-row input[type=range]{flex:1;accent-color:var(--olive)}
+  .marge-row .val{font-weight:700;font-size:14px;min-width:42px;text-align:right}
+
+  .btn{background:var(--olive);color:var(--bone);border:none;border-radius:9px;padding:10px 14px;font:700 12.5px 'Inter',sans-serif;letter-spacing:.03em;cursor:pointer}
+  .btn:hover{background:var(--olive-deep)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink-soft)}
+  .btn.wide{width:100%;padding:12px;font-size:13px;margin-top:14px}
+
+  .section-title{display:flex;align-items:baseline;justify-content:space-between;margin:26px 2px 12px}
+  .section-title h2{font-size:24px;font-weight:700}
+  .section-title .hint{font-size:12px;color:var(--muted)}
+
+  /* COST */
+  .price-row{display:flex;align-items:center;gap:10px}
+  .price-row label{font-size:13px;color:var(--ink-soft);font-weight:500}
+  .price-row input{width:90px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:600 14px 'Inter';color:var(--ink)}
+  .price-row input:focus{outline:none;border-color:var(--olive)}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .stat{text-align:center;border-right:1px solid var(--line);padding:0 4px}
+  .stat:last-child{border-right:none}
+  .stat .v{font-family:'Darker Grotesque';font-weight:800;font-size:30px;line-height:1}
+  .stat .v.warn{color:var(--clay)}.stat .v.ok{color:var(--good)}
+  .stat .k{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:4px}
+
+  /* CHART */
+  .chart-wrap{margin-top:14px}
+  .chart-wrap svg{width:100%;height:96px;display:block}
+  .chart-cap{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+
+  /* JOURNAL */
+  .logform{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:10px;align-items:end}
+  .logform .field label{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-bottom:5px}
+  .logform input{width:100%;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:9px 10px;font:600 14px 'Inter',sans-serif}
+  .logform input:focus{outline:none;border-color:var(--olive)}
+  table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
+  th{text-align:right;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+  th:first-child{text-align:left}
+  td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line);font-weight:500}
+  td:first-child{text-align:left;color:var(--ink-soft)}
+  .tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px}
+  .w-hi{background:rgba(154,75,54,.12);color:var(--clay)}.w-ok{background:rgba(92,107,69,.14);color:var(--good)}
+  .del{color:var(--muted);cursor:pointer;font-size:15px;background:none;border:none;padding:2px 4px}
+  .del:hover{color:var(--clay)}
+  .empty{color:var(--muted);font-size:13px;text-align:center;padding:22px 0;line-height:1.5}
+
+  /* WEEKLY */
+  .wk td:first-child{font-weight:600;color:var(--ink)}
+
+  /* SETTINGS */
+  .conv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .conv-grid .field label{display:block;font-size:11px;color:var(--ink-soft);font-weight:600;margin-bottom:5px}
+  .conv-grid input{width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:600 14px 'Inter';color:var(--ink)}
+  .conv-grid input:focus{outline:none;border-color:var(--olive)}
+  .tools{display:flex;gap:10px;margin-top:16px}
+  .tools .btn{flex:1}
+  .conv-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.6}
+  .conv-note b{color:var(--olive)}
+
+  @media(max-width:480px){
+    header h1{font-size:38px}.reco .num{font-size:84px}
+    .logform{grid-template-columns:1fr 1fr;gap:8px}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Les Mauvais Garçons · pain</div>
+  <h1>Pain <span class="em">juste</span>.</h1>
+  <p>Entre les couverts prévus, choisis le jour, et l'outil te dit combien de baguettes commander. Il apprend ton ratio réel et te chiffre le gaspillage.</p>
+</header>
+
+<!-- HERO -->
+<div class="card hero">
+  <div class="eyebrow">Commande pour ce service</div>
+  <div class="cov-row">
+    <div class="cov-field"><label>Couverts prévus</label><input id="covers" type="number" inputmode="numeric" placeholder="ex. 90" min="0"></div>
+    <div class="cov-field"><label>Baguettes en stock</label><input id="stock" type="number" inputmode="numeric" placeholder="0" min="0"></div>
+  </div>
+  <div class="daypills" id="dayPills"></div>
+
+  <div class="reco">
+    <span class="num" id="recoNum">–</span>
+    <span class="unit">baguettes</span>
+  </div>
+  <div class="breakdown">
+    <div class="bd"><div class="v" id="bdCorb">–</div><div class="k">Corbeilles</div></div>
+    <div class="bd"><div class="v" id="bdTr">–</div><div class="k">Tranches</div></div>
+  </div>
+  <div class="formula" id="formula">Entre les couverts prévus pour calculer.</div>
+</div>
+
+<!-- CALIBRATION -->
+<div class="card">
+  <div class="cal-head"><h2>Corbeilles par couvert</h2></div>
+  <div class="cal-big"><span class="v" id="ratioV">0.50</span><span class="lbl" id="ratioLbl">≈ 2,5 tranches / couvert</span></div>
+  <input id="ratio" class="slider" type="range" min="0.2" max="1.2" step="0.05" value="0.5">
+  <div class="cal-foot">
+    <span class="cal-sub" id="learnSub">Pas encore de données. Règle au feeling, ajuste avec ton gaspillage.</span>
+    <button class="btn ghost" id="learnBtn" disabled>Caler sur mes services</button>
+  </div>
+  <div class="marge-row">
+    <label>Marge sécu</label>
+    <input id="marge" type="range" min="0" max="25" step="1" value="8">
+    <span class="val" id="margeVal">8 %</span>
+  </div>
+</div>
+
+<!-- COST + STATS -->
+<div class="card">
+  <div class="price-row">
+    <label>Prix d'achat d'une baguette</label>
+    <input id="price" type="number" inputmode="decimal" step="0.05" min="0" value="0.90"> €
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v" id="stRatio">–</div><div class="k">Ratio réel</div></div>
+    <div class="stat"><div class="v" id="stWaste">–</div><div class="k">Gaspi 7j</div></div>
+    <div class="stat"><div class="v" id="stCost7">–</div><div class="k">€ jetés 7j</div></div>
+    <div class="stat"><div class="v" id="stCostTot">–</div><div class="k">€ jetés total</div></div>
+  </div>
+  <div class="chart-wrap">
+    <svg id="chart" viewBox="0 0 320 96" preserveAspectRatio="none"></svg>
+    <div class="chart-cap" id="chartCap">Gaspillage des derniers services — la ligne = seuil 12 %</div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="section-title"><h2>Journal des services</h2><span class="hint">facultatif — pour auto-caler</span></div>
+<div class="card">
+  <div class="logform">
+    <div class="field"><label>Date</label><input id="fDate" type="date"></div>
+    <div class="field"><label>Couverts</label><input id="fCov" type="number" inputmode="numeric" placeholder="90" min="0"></div>
+    <div class="field"><label>Commandé</label><input id="fOrd" type="number" inputmode="numeric" placeholder="30" min="0"></div>
+    <div class="field"><label>Utilisé</label><input id="fUse" type="number" inputmode="numeric" placeholder="26" min="0"></div>
+  </div>
+  <button class="btn wide" id="addBtn">Enregistrer le service</button>
+</div>
+<div class="card">
+  <table>
+    <thead><tr><th>Jour</th><th>Couv.</th><th>Cmd</th><th>Restées</th><th>€</th><th>Corb/c.</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="emptyRow">Aucun service. Note tes 3-4 derniers jours (baguettes commandées vs utilisées) pour caler le ratio automatiquement.</div>
+</div>
+
+<!-- WEEKLY -->
+<div class="section-title"><h2>Vue par jour de semaine</h2></div>
+<div class="card">
+  <table class="wk">
+    <thead><tr><th>Jour</th><th>Services</th><th>Couv. moy.</th><th>Gaspi moy.</th><th>Corb/c.</th></tr></thead>
+    <tbody id="wkRows"></tbody>
+  </table>
+  <div class="empty" id="wkEmpty">Le tableau se remplit dès que tu logges des services.</div>
+</div>
+
+<!-- SETTINGS -->
+<div class="section-title"><h2>Réglages & données</h2></div>
+<div class="card">
+  <div class="conv-grid">
+    <div class="field"><label>Tranches par baguette</label><input id="trBag" type="number" inputmode="numeric" min="1" value="15"></div>
+    <div class="field"><label>Tranches par corbeille</label><input id="trCorb" type="number" inputmode="numeric" min="1" value="5"></div>
+  </div>
+  <div class="tools">
+    <button class="btn ghost" id="exportBtn">Exporter le journal (CSV)</button>
+    <button class="btn ghost" id="resetBtn">Tout effacer</button>
+  </div>
+  <div class="conv-note">1 baguette = <b id="cv1">15 tranches</b> = <b id="cv2">3 corbeilles</b> &nbsp;·&nbsp; 1 corbeille = <b id="cv3">5 tranches</b></div>
+</div>
+
+<script>
+const K_E='painjuste:entries', K_S='painjuste:settings';
+const DAYS=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+let entries=[];
+let settings={ratio:0.5, marge:8, price:0.90, trBag:15, trCorb:5, selDay:new Date().getDay()};
+const $=id=>document.getElementById(id);
+const fr=n=>(''+n).replace('.',',');
+const eur=n=>fr(n.toFixed(2))+' €';
+const corbBag=()=>settings.trBag/settings.trCorb;
+
+function load(){
+  try{const e=localStorage.getItem(K_E); if(e) entries=JSON.parse(e);}catch(_){}
+  try{const s=localStorage.getItem(K_S); if(s) settings={...settings,...JSON.parse(s)};}catch(_){}
+  settings.selDay=new Date().getDay();
+}
+function saveE(){try{localStorage.setItem(K_E,JSON.stringify(entries));}catch(_){}}
+function saveS(){try{localStorage.setItem(K_S,JSON.stringify(settings));}catch(_){}}
+
+function weekdayRatio(d){
+  const f=entries.filter(e=>new Date(e.date).getDay()===d);
+  if(f.length<2) return null;
+  let c=0,u=0; f.forEach(e=>{c+=e.cov;u+=e.use;});
+  return c>0 ? (u*corbBag())/c : null;
+}
+function globalRatio(){
+  if(!entries.length) return null;
+  let c=0,u=0; entries.forEach(e=>{c+=e.cov;u+=e.use;});
+  return c>0 ? (u*corbBag())/c : null;
+}
+function last7(){const cut=Date.now()-7*864e5;return entries.filter(e=>new Date(e.date).getTime()>=cut);}
+
+function recompute(){
+  const r=settings.ratio;
+  $('ratioV').textContent=r.toFixed(2);
+  $('ratioLbl').textContent='≈ '+fr((r*settings.trCorb).toFixed(1))+' tranches / couvert';
+  // conversion labels
+  $('cv1').textContent=settings.trBag+' tranches';
+  $('cv2').textContent=fr((corbBag()).toFixed(corbBag()%1?1:0))+' corbeilles';
+  $('cv3').textContent=settings.trCorb+' tranches';
+
+  const cov=parseFloat($('covers').value);
+  const stock=parseFloat($('stock').value)||0;
+  const wkR=weekdayRatio(settings.selDay);
+  const usedR=(wkR!=null)?wkR:r;
+
+  if(isNaN(cov)||cov<=0){
+    $('recoNum').textContent='–';$('bdCorb').textContent='–';$('bdTr').textContent='–';
+    $('formula').textContent='Entre les couverts prévus pour calculer.';
+  }else{
+    const corb=cov*usedR;
+    const corbM=corb*(1+settings.marge/100);
+    const tr=corbM*settings.trCorb;
+    const bag=Math.max(0,Math.ceil(tr/settings.trBag)-stock);
+    $('recoNum').textContent=bag;
+    $('bdCorb').textContent=Math.round(corbM);
+    $('bdTr').textContent=Math.round(tr);
+    $('formula').innerHTML=`<b>${cov}</b> couv. × <b>${fr(usedR.toFixed(2))}</b> corb. `+
+      `${wkR!=null?`(calé ${DAYS[settings.selDay].toLowerCase()}) `:`(base) `}`+
+      `+ ${settings.marge}% sécu${stock>0?` − ${stock} stock`:''} → <b>${bag} baguettes</b>.`;
+  }
+
+  const gr=globalRatio();
+  if(gr!=null){
+    $('learnBtn').disabled=false;
+    $('learnSub').innerHTML=`Tes services réels donnent <b>${fr(gr.toFixed(2))}</b> corb./couvert.`;
+  }else{
+    $('learnBtn').disabled=true;
+    $('learnSub').textContent='Pas assez de données (min. 2 services). Règle au feeling.';
+  }
+
+  // stats
+  $('stRatio').textContent= gr!=null? fr(gr.toFixed(2)) : '–';
+  const w=last7(); let ord=0,rest7=0;
+  w.forEach(e=>{ord+=e.ord; rest7+=(e.ord-e.use);});
+  if(ord>0){
+    const pct=Math.round(rest7/ord*100);
+    const el=$('stWaste'); el.textContent=pct+'%'; el.className='v '+(pct>=12?'warn':'ok');
+  }else{$('stWaste').textContent='–';$('stWaste').className='v';}
+  const cost7=rest7*settings.price;
+  const el7=$('stCost7'); el7.textContent= entries.length? eur(cost7):'–'; el7.className='v '+(cost7>0?'warn':'ok');
+  let restTot=0; entries.forEach(e=>restTot+=(e.ord-e.use));
+  const elT=$('stCostTot'); elT.textContent= entries.length? eur(restTot*settings.price):'–'; elT.className='v '+(restTot>0?'warn':'ok');
+
+  renderChart();
+  renderRows();
+  renderWeekly();
+}
+
+function renderChart(){
+  const svg=$('chart');
+  const s=[...entries].sort((a,b)=>a.date.localeCompare(b.date)).slice(-12);
+  if(!s.length){svg.innerHTML='';return;}
+  const W=320,H=96,pad=6,n=s.length;
+  const gap=4, bw=(W-pad*2-gap*(n-1))/n;
+  const data=s.map(e=>e.ord>0?Math.min(100,(e.ord-e.use)/e.ord*100):0);
+  const maxV=Math.max(20,...data);
+  let bars='';
+  s.forEach((e,i)=>{
+    const v=data[i];
+    const h=Math.max(2,(v/maxV)*(H-pad*2));
+    const x=pad+i*(bw+gap), y=H-pad-h;
+    const col=v>=12?'#9A4B36':'#6B6A3C';
+    bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${col}"/>`;
+  });
+  const yLine=H-pad-(12/maxV)*(H-pad*2);
+  const line=`<line x1="${pad}" x2="${W-pad}" y1="${yLine.toFixed(1)}" y2="${yLine.toFixed(1)}" stroke="#9A4B36" stroke-dasharray="3 3" stroke-width="1" opacity="0.5"/>`;
+  svg.innerHTML=bars+line;
+}
+
+function renderRows(){
+  const tb=$('rows'); tb.innerHTML='';
+  const s=[...entries].sort((a,b)=>b.date.localeCompare(a.date));
+  $('emptyRow').style.display=s.length?'none':'block';
+  s.forEach(e=>{
+    const rest=e.ord-e.use;
+    const rc=e.cov>0?((e.use*corbBag())/e.cov).toFixed(2):'–';
+    const wpct=e.ord>0?Math.round(rest/e.ord*100):0;
+    const d=new Date(e.date);
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${DAYS[d.getDay()]} ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}</td>
+      <td>${e.cov}</td><td>${e.ord}</td>
+      <td><span class="tag ${wpct>=12?'w-hi':'w-ok'}">${rest}</span></td>
+      <td>${fr((rest*settings.price).toFixed(2))}</td>
+      <td>${fr(rc)}</td>
+      <td><button class="del" data-id="${e.id}">✕</button></td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('.del').forEach(b=>b.onclick=()=>{
+    entries=entries.filter(x=>x.id!=b.dataset.id); saveE(); recompute();
+  });
+}
+
+function renderWeekly(){
+  const tb=$('wkRows'); tb.innerHTML='';
+  let any=false;
+  for(let i=1;i<=7;i++){ row(i%7); } // Lun..Sam puis Dim
+  $('wkEmpty').style.display=any?'none':'block';
+  function row(d){
+    const f=entries.filter(e=>new Date(e.date).getDay()===d);
+    if(!f.length) return;
+    any=true;
+    let cov=0,ord=0,use=0;
+    f.forEach(e=>{cov+=e.cov;ord+=e.ord;use+=e.use;});
+    const covMoy=Math.round(cov/f.length);
+    const gaspi=ord>0?Math.round((ord-use)/ord*100):0;
+    const rc=cov>0?((use*corbBag())/cov).toFixed(2):'–';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${DAYS[d]}</td><td>${f.length}</td><td>${covMoy}</td>
+      <td><span class="tag ${gaspi>=12?'w-hi':'w-ok'}">${gaspi}%</span></td><td>${fr(rc)}</td>`;
+    tb.appendChild(tr);
+  }
+}
+
+function renderDayPills(){
+  const wrap=$('dayPills'); wrap.innerHTML='';
+  [1,2,3,4,5,6,0].forEach(i=>{
+    const b=document.createElement('button');
+    b.className='pill'+(i===settings.selDay?' on':'');
+    b.textContent=DAYS[i];
+    b.onclick=()=>{settings.selDay=i;renderDayPills();recompute();};
+    wrap.appendChild(b);
+  });
+}
+
+function add(){
+  const date=$('fDate').value, cov=parseInt($('fCov').value),
+        ord=parseInt($('fOrd').value), use=parseInt($('fUse').value);
+  if(!date||isNaN(cov)||isNaN(ord)||isNaN(use)){alert('Remplis date, couverts, commandé et utilisé.');return;}
+  if(use>ord){alert('Utilisé ne peut pas dépasser commandé.');return;}
+  entries.push({id:Date.now()+''+Math.random().toString(36).slice(2,5),date,cov,ord,use});
+  saveE();
+  $('fCov').value='';$('fOrd').value='';$('fUse').value='';
+  recompute();
+}
+
+function exportCSV(){
+  if(!entries.length){alert('Journal vide.');return;}
+  const head=['Date','Couverts','Commande','Utilise','Restees','Cout_jete_EUR','Corb_par_couvert'];
+  const rows=[...entries].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>{
+    const rest=e.ord-e.use;
+    const rc=e.cov>0?((e.use*corbBag())/e.cov).toFixed(2):'';
+    return [e.date,e.cov,e.ord,e.use,rest,(rest*settings.price).toFixed(2),rc].join(';');
+  });
+  const csv=head.join(';')+'\n'+rows.join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='pain-juste-journal.csv';
+  a.click();
+}
+
+function bind(){
+  $('covers').oninput=recompute; $('stock').oninput=recompute;
+  $('ratio').oninput=e=>{settings.ratio=+e.target.value;saveS();recompute();};
+  $('marge').oninput=e=>{settings.marge=+e.target.value;$('margeVal').textContent=settings.marge+' %';saveS();recompute();};
+  $('price').onchange=e=>{settings.price=Math.max(0,+e.target.value||0);saveS();recompute();};
+  $('trBag').onchange=e=>{settings.trBag=Math.max(1,parseInt(e.target.value)||15);saveS();recompute();};
+  $('trCorb').onchange=e=>{settings.trCorb=Math.max(1,parseInt(e.target.value)||5);saveS();recompute();};
+  $('learnBtn').onclick=()=>{const gr=globalRatio();if(gr==null)return;
+    const v=Math.max(0.2,Math.min(1.2,Math.round(gr/0.05)*0.05));
+    settings.ratio=v;$('ratio').value=v;saveS();recompute();};
+  $('addBtn').onclick=add;
+  $('exportBtn').onclick=exportCSV;
+  $('resetBtn').onclick=()=>{if(!confirm('Effacer tout le journal et les réglages ?'))return;
+    entries=[];localStorage.removeItem(K_E);recompute();};
+  $('fDate').value=new Date().toISOString().slice(0,10);
+}
+
+load();
+$('ratio').value=settings.ratio;
+$('marge').value=settings.marge;$('margeVal').textContent=settings.marge+' %';
+$('price').value=settings.price.toFixed(2);
+$('trBag').value=settings.trBag;$('trCorb').value=settings.trCorb;
+bind(); renderDayPills(); recompute();
+</script>
+</body>
+</html>
